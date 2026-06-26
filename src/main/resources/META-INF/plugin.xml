@@ -1,0 +1,71 @@
+<idea-plugin>
+    <id>com.xinghan.pycharm</id>
+    <name>星瀚助手</name>
+    <vendor url="https://github.com/XuChang0327">XuChang0327</vendor>
+    <description><![CDATA[
+        在 PyCharm 中一键上传代码到星瀚控制器 (ESP32 MicroPython)。<br/>
+        支持有线（串口）上传、在设备上运行、停止等操作。
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+
+        <!-- 持久化配置 -->
+        <applicationService serviceImplementation="com.xinghan.plugin.settings.XinghanSettings"/>
+
+        <!-- 项目级服务（管理进程状态） -->
+        <projectService serviceImplementation="com.xinghan.plugin.services.XinghanService"/>
+
+        <!-- 设置页面 -->
+        <applicationConfigurable
+            parentId="tools"
+            instance="com.xinghan.plugin.settings.XinghanConfigurable"
+            id="com.xinghan.plugin.settings.XinghanConfigurable"
+            displayName="星瀚助手"/>
+
+        <!-- 底部输出面板 -->
+        <toolWindow
+            id="星瀚助手"
+            anchor="bottom"
+            factoryClass="com.xinghan.plugin.toolwindow.XinghanToolWindowFactory"
+            canCloseContents="false"
+            secondary="false"/>
+
+    </extensions>
+
+    <actions>
+        <!-- 右键菜单：项目树 & 编辑器 -->
+        <group id="XinghanActionGroup" text="星瀚助手" popup="true">
+            <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+
+            <action id="com.xinghan.plugin.actions.RunOnDeviceAction"
+                    class="com.xinghan.plugin.actions.RunOnDeviceAction"
+                    text="运行"
+                    description="在星瀚控制器上运行当前文件"/>
+            <action id="com.xinghan.plugin.actions.StopRunAction"
+                    class="com.xinghan.plugin.actions.StopRunAction"
+                    text="停止"
+                    description="停止设备上正在运行的程序"/>
+            <separator/>
+            <action id="com.xinghan.plugin.actions.UploadAction"
+                    class="com.xinghan.plugin.actions.UploadAction"
+                    text="上传"
+                    description="上传文件到星瀚控制器（不运行）"/>
+            <action id="com.xinghan.plugin.actions.UploadAndRunAction"
+                    class="com.xinghan.plugin.actions.UploadAndRunAction"
+                    text="上传运行"
+                    description="上传并在星瀚控制器上运行"/>
+        </group>
+
+        <!-- 主工具栏快捷按钮 -->
+        <group id="XinghanToolbarGroup" text="星瀚助手">
+            <add-to-group group-id="MainToolbarRight" anchor="last"/>
+            <reference ref="com.xinghan.plugin.actions.RunOnDeviceAction"/>
+            <reference ref="com.xinghan.plugin.actions.StopRunAction"/>
+            <reference ref="com.xinghan.plugin.actions.UploadAction"/>
+        </group>
+
+    </actions>
+</idea-plugin>
