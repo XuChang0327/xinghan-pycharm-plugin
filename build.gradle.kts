@@ -35,4 +35,9 @@ tasks {
     compileTestKotlin {
         kotlinOptions.jvmTarget = "17"
     }
+
+    // 项目路径含中文/空格，生成的 Unix socket 路径超长，禁用此可选任务
+    buildSearchableOptions {
+        enabled = false
+    }
 }

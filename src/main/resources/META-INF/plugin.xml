@@ -3,8 +3,8 @@
     <name>星瀚助手</name>
     <vendor url="https://github.com/XuChang0327">XuChang0327</vendor>
     <description><![CDATA[
-        在 PyCharm 中一键上传代码到星瀚控制器 (ESP32 MicroPython)。<br/>
-        支持有线（串口）上传、在设备上运行、停止等操作。
+        在 PyCharm 中管理星瀚控制器 (ESP32 MicroPython)。<br/>
+        支持有线（串口）上传、在设备上运行、停止、蓝牙连接、WiFi 配置、设备文件管理、REPL 交互等功能。
     ]]></description>
 
     <depends>com.intellij.modules.platform</depends>
@@ -32,6 +32,9 @@
             canCloseContents="false"
             secondary="false"/>
 
+        <!-- 通知组 -->
+        <notificationGroup id="XinghanNotifications" displayType="BALLOON"/>
+
     </extensions>
 
     <actions>
@@ -57,6 +60,19 @@
                     class="com.xinghan.plugin.actions.UploadAndRunAction"
                     text="上传运行"
                     description="上传并在星瀚控制器上运行"/>
+            <separator/>
+            <action id="com.xinghan.plugin.actions.BluetoothAction"
+                    class="com.xinghan.plugin.actions.BluetoothAction"
+                    text="蓝牙连接"
+                    description="扫描并连接星瀚蓝牙设备（Nordic UART）"/>
+            <action id="com.xinghan.plugin.actions.ConnectWifiAction"
+                    class="com.xinghan.plugin.actions.ConnectWifiAction"
+                    text="WiFi 连接"
+                    description="配置星瀚控制器 WiFi"/>
+            <action id="com.xinghan.plugin.actions.ReplAction"
+                    class="com.xinghan.plugin.actions.ReplAction"
+                    text="REPL 连接"
+                    description="打开星瀚控制器交互式 REPL"/>
         </group>
 
         <!-- 主工具栏快捷按钮 -->
@@ -65,6 +81,10 @@
             <reference ref="com.xinghan.plugin.actions.RunOnDeviceAction"/>
             <reference ref="com.xinghan.plugin.actions.StopRunAction"/>
             <reference ref="com.xinghan.plugin.actions.UploadAction"/>
+            <separator/>
+            <reference ref="com.xinghan.plugin.actions.BluetoothAction"/>
+            <reference ref="com.xinghan.plugin.actions.ConnectWifiAction"/>
+            <reference ref="com.xinghan.plugin.actions.ReplAction"/>
         </group>
 
     </actions>
